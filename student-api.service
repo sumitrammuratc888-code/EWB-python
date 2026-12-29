@@ -1,0 +1,36 @@
+# Systemd unit file for the Student Management System FastAPI backend
+# Target location: /etc/systemd/system/student-api.service
+#
+# IMPORTANT: Replace the placeholders below before copying to /etc/systemd/system/:
+#   1. Replace <YOUR_USERNAME> with your Linux/WSL username (check with: whoami)
+#   2. Replace /path/to/student-management-api with the absolute path to this project directory (check with: pwd)
+
+[Unit]
+Description=Student Management System FastAPI Service
+After=network.target
+
+[Service]
+Type=simple
+
+# Replace <YOUR_USERNAME> with your Linux/WSL username
+User=<YOUR_USERNAME>
+Group=<YOUR_USERNAME>
+
+# Replace /path/to/student-management-api with the full path to your project folder
+WorkingDirectory=/path/to/student-management-api
+
+# Use the uvicorn binary inside your project's virtual environment
+# Replace /path/to/student-management-api with the full path to your project folder
+ExecStart=/path/to/student-management-api/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Optional: override Ollama URL or SQLite DB path if needed
+# Environment="OLLAMA_URL=http://localhost:11434/api/generate"
+# Environment="STUDENT_DB_PATH=/path/to/student-management-api/students.db"
+
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
